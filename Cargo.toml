@@ -6,9 +6,9 @@ license = "Unlicense"
 description = "EDGAR defense tools for detecting suspicious bridge play patterns via double-dummy analysis"
 
 [dependencies]
-bridge-parsers = { git = "https://github.com/Rick-Wilson/Bridge-Parsers" }
-bridge-types = { git = "https://github.com/Rick-Wilson/bridge-types" }
-bridge-solver = { git = "https://github.com/Rick-Wilson/bridge-solver" }
+bridge-parsers = { git = "https://github.com/bridge-craftwork/Bridge-Parsers" }
+bridge-types = { git = "https://github.com/bridge-craftwork/bridge-types" }
+bridge-solver = { git = "https://github.com/bridge-craftwork/bridge-solver" }
 
 iced = { version = "0.14", features = ["tokio"] }
 rfd = "0.15"

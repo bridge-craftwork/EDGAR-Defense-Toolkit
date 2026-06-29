@@ -17,13 +17,13 @@ This toolkit automates:
 ## Installation
 
 ```bash
-cargo install --git https://github.com/Rick-Wilson/EDGAR-Defense-Toolkit
+cargo install --git https://github.com/bridge-craftwork/EDGAR-Defense-Toolkit
 ```
 
 Or build from source:
 
 ```bash
-git clone https://github.com/Rick-Wilson/EDGAR-Defense-Toolkit
+git clone https://github.com/bridge-craftwork/EDGAR-Defense-Toolkit
 cd EDGAR-Defense-Toolkit
 cargo build --release
 ```
@@ -204,9 +204,9 @@ let costs = compute_dd_costs(
 
 ## Dependencies
 
-- **[bridge-parsers](https://github.com/Rick-Wilson/Bridge-Parsers)**: PBN/BWS/LIN parsing, URL resolution
-- **[bridge-solver](https://github.com/Rick-Wilson/bridge-solver)**: Double-dummy solver engine
-- **[bridge-types](https://github.com/Rick-Wilson/bridge-types)**: Core bridge data types
+- **[bridge-parsers](https://github.com/bridge-craftwork/Bridge-Parsers)**: PBN/BWS/LIN parsing, URL resolution
+- **[bridge-solver](https://github.com/bridge-craftwork/bridge-solver)**: Double-dummy solver engine
+- **[bridge-types](https://github.com/bridge-craftwork/bridge-types)**: Core bridge data types
 
 ## License
 
