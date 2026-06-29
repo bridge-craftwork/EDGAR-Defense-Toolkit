@@ -258,7 +258,7 @@ pub fn build_player_name_map(
 
     // Sort by length descending so longer names are replaced first
     let mut pairs: Vec<(String, String)> = name_map.into_iter().collect();
-    pairs.sort_by(|a, b| b.0.len().cmp(&a.0.len()));
+    pairs.sort_by_key(|b| std::cmp::Reverse(b.0.len()));
 
     Ok(pairs)
 }
@@ -326,7 +326,7 @@ pub fn load_text_map(path: &Path) -> Result<Vec<(String, String)>> {
         })
         .collect();
     // Sort by key length descending — longest matches first
-    pairs.sort_by(|a, b| b.0.len().cmp(&a.0.len()));
+    pairs.sort_by_key(|b| std::cmp::Reverse(b.0.len()));
     Ok(pairs)
 }
 

@@ -838,7 +838,7 @@ pub fn compute_stats(input: &Path, top_n: usize) -> Result<String> {
 
     // Sort by total deals
     let mut players: Vec<_> = player_stats.values().cloned().collect();
-    players.sort_by(|a, b| b.total_deals.cmp(&a.total_deals));
+    players.sort_by_key(|b| std::cmp::Reverse(b.total_deals));
 
     // Build "Field" from everyone except top 2
     let top_2: std::collections::HashSet<String> =
@@ -1116,7 +1116,7 @@ pub fn anonymize_csv(
         .chain(anonymizer.generated_maps.iter())
         .map(|(k, v)| (k.clone(), v.clone()))
         .collect();
-    name_mappings.sort_by(|a, b| b.0.len().cmp(&a.0.len()));
+    name_mappings.sort_by_key(|b| std::cmp::Reverse(b.0.len()));
 
     // Subject-only mappings (explicit maps) for hotspot reports
     let mut subject_mappings: Vec<(String, String)> = anonymizer
@@ -1124,7 +1124,7 @@ pub fn anonymize_csv(
         .iter()
         .map(|(k, v)| (k.clone(), v.clone()))
         .collect();
-    subject_mappings.sort_by(|a, b| b.0.len().cmp(&a.0.len()));
+    subject_mappings.sort_by_key(|b| std::cmp::Reverse(b.0.len()));
 
     Ok(AnonymizeResult {
         summary: format!(
