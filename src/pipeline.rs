@@ -2988,11 +2988,10 @@ fn dd_extract_row_data(record: &StringRecord, cols: &DdColumnIndices) -> Option<
 fn bbo_hand_to_pbn(hand: &str) -> Option<String> {
     let mut suits: Vec<&str> = Vec::with_capacity(4);
     for part in hand.split_whitespace() {
-        if let Some(cards) = part.get(2..) {
-            suits.push(cards);
-        } else {
-            return None;
-        }
+        // Skip the "S-" style prefix. A part shorter than that is malformed and
+        // aborts the whole hand; exactly two chars ("S-") is a void and yields
+        // the empty string, which is what PBN wants between its dots.
+        suits.push(part.get(2..)?);
     }
     if suits.len() == 4 {
         Some(suits.join("."))
@@ -4547,6 +4546,28 @@ fn write_board_mapping_sheet(
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn test_bbo_hand_to_pbn() {
+        // Normal hand: the two-character suit prefixes are stripped.
+        assert_eq!(
+            bbo_hand_to_pbn("S-K8543 H-873 D-Q75 C-K3").as_deref(),
+            Some("K8543.873.Q75.K3")
+        );
+
+        // A void is "S-" with nothing after it, and must survive as an empty
+        // slot rather than dropping out of the join.
+        assert_eq!(
+            bbo_hand_to_pbn("S- H-873 D-Q75 C-AK32").as_deref(),
+            Some(".873.Q75.AK32")
+        );
+
+        // Fewer or more than four suits is not a hand.
+        assert_eq!(bbo_hand_to_pbn("S-K8543 H-873 D-Q75"), None);
+
+        // A part too short to carry a prefix is malformed.
+        assert_eq!(bbo_hand_to_pbn("S H-873 D-Q75 C-K3"), None);
+    }
 
     #[test]
     fn test_to_https() {
